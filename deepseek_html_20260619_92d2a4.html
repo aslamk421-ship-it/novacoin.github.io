@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NovaCoin • future of decentralized wealth</title>
+  <!-- Font Awesome 6 for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0c10;
+      overflow-x: hidden;
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    /* animated background canvas */
+    #animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(2px);
+    }
+
+    /* header / nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.5rem 0 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo i {
+      background: none;
+      -webkit-text-fill-color: #fbbf24;
+      font-size: 2rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e0e7ff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: #fbbf24;
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+    }
+
+    .btn-wallet {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid #fbbf24;
+      color: #fbbf24;
+      padding: 0.6rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      transition: all 0.25s;
+      background: rgba(10, 12, 16, 0.6);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+    .btn-wallet:hover {
+      background: #fbbf24;
+      color: #0a0c10;
+      box-shadow: 0 0 20px #f97316;
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 2rem 0 3rem;
+      flex: 1;
+    }
+
+    .badge {
+      background: rgba(251, 191, 36, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 0.4rem 1.4rem;
+      border-radius: 3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(to right, #ffffff, #fcd34d, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.5));
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      color: #cbd5e1;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      border: none;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 10px 25px -8px #f97316;
+    }
+
+    .btn-primary:hover {
+      background: #f59e0b;
+      box-shadow: 0 15px 30px -6px #f97316;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #fbbf24;
+      color: #fbbf24;
+      font-weight: 600;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fcd34d;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.5);
+    }
+
+    /* coin info card */
+    .coin-showcase {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      margin: 2rem 0 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.6);
+    }
+
+    .coin-icon {
+      font-size: 5.5rem;
+      color: #fbbf24;
+      filter: drop-shadow(0 0 25px #f97316);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+
+    .coin-details {
+      text-align: left;
+    }
+
+    .coin-details h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .coin-details .ticker {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.2rem 1rem;
+      border-radius: 2rem;
+      display: inline-block;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .coin-details p {
+      color: #cbd5e1;
+      max-width: 500px;
+      margin: 0.8rem 0 1.5rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+    }
+
+    /* features grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      background: rgba(251, 191, 36, 0.08);
+      border-color: #fbbf24;
+      transform: translateY(-5px);
+    }
+
+    .feature-card i {
+      font-size: 2.2rem;
+      color: #fbbf24;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .social i {
+      font-size: 1.4rem;
+      margin: 0 0.5rem;
+      color: #9ca3af;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .social i:hover {
+      color: #fbbf24;
+    }
+
+    @media (max-width: 640px) {
+      .content {
+        padding: 1.2rem;
+      }
+      nav {
+        gap: 1rem;
+      }
+      .coin-showcase {
+        flex-direction: column;
+        text-align: center;
+      }
+      .coin-details {
+        text-align: center;
+      }
+      .stats {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- animated background canvas -->
+  <canvas id="animated-bg"></canvas>
+
+  <div class="content">
+    <header>
+      <div class="logo">
+        <i class="fas fa-coins"></i> NovaCoin
+      </div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Ecosystem</a>
+        <a href="#">Whitepaper</a>
+        <a href="#">Roadmap</a>
+        <button class="btn-wallet"><i class="fas fa-wallet"></i> Connect</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge"><i class="fas fa-bolt"></i> Live on Binance Smart Chain</div>
+      <h1>Decentralized wealth,<br>redefined.</h1>
+      <p>NovaCoin ($NOVA) is the next-generation hyper-deflationary token with automatic liquidity, rewards, and a community-driven ecosystem.</p>
+      <div class="cta-group">
+        <button class="btn-primary"><i class="fas fa-rocket"></i> Buy $NOVA</button>
+        <button class="btn-outline"><i class="fas fa-chart-line"></i> Live Chart</button>
+      </div>
+    </section>
+
+    <!-- Coin highlight section (mention about your coin) -->
+    <div class="coin-showcase">
+      <div class="coin-icon">
+        <i class="fas fa-gem"></i>
+      </div>
+      <div class="coin-details">
+        <span class="ticker">$NOVA</span>
+        <h2>NovaCoin</h2>
+        <p><strong>Contract:</strong> 0xNOVA...a1b2 <i class="fas fa-copy" style="margin-left: 6px; opacity:0.7;"></i></p>
+        <p>NovaCoin is designed to reward holders through static reflection and automatic LP acquisition. Every transaction fuels the Nova ecosystem — 3% redistributed to holders, 3% added to liquidity, and 2% burned forever. The result? A deflationary asset that grows scarcer with every trade.</p>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-number">12.4M</span>
+            <span class="stat-label">Market Cap</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">8,200+</span>
+            <span class="stat-label">Holders</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">42%</span>
+            <span class="stat-label">Burned</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features section -->
+    <div class="features">
+      <div class="feature-card">
+        <i class="fas fa-shield-haltered"></i>
+        <h3>Auto-Liquidity</h3>
+        <p>Every trade contributes to a self-sustaining liquidity pool, ensuring stability and minimal slippage.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-fire"></i>
+        <h3>Hyper Deflationary</h3>
+        <p>2% of each transaction is permanently burned, reducing supply and increasing scarcity over time.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-gift"></i>
+        <h3>Holder Rewards</h3>
+        <p>3% of every transaction is automatically redistributed to $NOVA holders. Just hold and earn.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-lock"></i>
+        <h3>Secure & Audited</h3>
+        <p>Smart contract fully audited by CertiK. Liquidity locked for 100 years. Rug-proof design.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2025 NovaCoin. All rights reserved. Decentralized future.</div>
+      <div class="social">
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-telegram-plane"></i>
+        <i class="fab fa-discord"></i>
+        <i class="fab fa-medium"></i>
+        <i class="fab fa-github"></i>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('animated-bg');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      const particleColors = [
+        'rgba(251, 191, 36, 0.7)',   // amber
+        'rgba(249, 115, 22, 0.6)',   // orange
+        'rgba(252, 211, 77, 0.5)',
+        'rgba(255, 255, 255, 0.15)',
+        'rgba(251, 146, 60, 0.5)'
+      ];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles(Math.floor(width * 0.12)); // responsive particle count
+      }
+
+      function initParticles(count) {
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 3.5 + 1.2,
+            speedX: (Math.random() - 0.5) * 0.35,
+            speedY: (Math.random() - 0.5) * 0.35,
+            color: particleColors[Math.floor(Math.random() * particleColors.length)],
+            alpha: Math.random() * 0.7 + 0.3,
+          });
+        }
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, width, height);
+        
+        // subtle radial gradient for depth
+        const gradient = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width*0.7);
+        gradient.addColorStop(0, 'rgba(20, 25, 35, 0.2)');
+        gradient.addColorStop(0.7, 'rgba(10, 14, 20, 0.7)');
+        gradient.addColorStop(1, '#0a0c10');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        for (let p of particles) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = '#fbbf24';
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          
+          // move
+          p.x += p.speedX;
+          p.y += p.speedY;
+
+          // wrap edges
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+          if (p.y < -10) p.y = height + 10;
+          if (p.y > height + 10) p.y = -10;
+        }
+        
+        // draw connecting lines between nearby particles (network effect)
+        ctx.shadowBlur = 0; // reset for lines
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 110) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(251, 191, 36, ${0.08 * (1 - dist / 110)})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawParticles);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+      });
+
+      // start animation
+      resizeCanvas();
+      drawParticles();
+
+      // small interactive touch: mouse creates subtle attraction (optional)
+      let mouseX = width/2, mouseY = height/2;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        // subtle influence: move particles slightly toward mouse? kept minimal.
+        for (let p of particles) {
+          const dx = mouseX - p.x;
+          const dy = mouseY - p.y;
+          const dist = Math.sqrt(dx*dx+dy*dy);
+          if (dist < 180 && dist > 1) {
+            p.speedX += (dx / dist) * 0.008;
+            p.speedY += (dy / dist) * 0.008;
+            // dampen speed
+            p.speedX *= 0.99;
+            p.speedY *= 0.99;
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
